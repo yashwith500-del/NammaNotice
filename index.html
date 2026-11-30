@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="theme-color" content="#101b34">
+  <title>NammaNotice — College notices, made clear</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="NammaNotice home">
+      <span class="brand-mark">N</span>
+      <span><strong>NammaNotice</strong><small>College updates, made clear</small></span>
+    </a>
+    <div class="topbar-right">
+      <span id="connectionStatus" class="connection-pill"><span class="status-dot"></span> Checking service…</span>
+      <button id="clearButton" class="button button-quiet button-small" type="button">Clear documents</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro-grid">
+      <div class="intro-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR COLLEGE, ONE CLEAR ANSWER</div>
+        <h1>Never miss an important <span>college update.</span></h1>
+        <p class="intro-text">Scan a college’s public website or add its PDF notice. Ask questions in your language and get answers grounded in the documents you provide.</p>
+        <div class="trust-line"><span>✓ Official-source focused</span><span>✓ Multilingual answers</span><span>✓ Mobile friendly</span></div>
+      </div>
+      <aside class="how-card" aria-label="How NammaNotice works">
+        <div class="how-title">How it works</div>
+        <div class="how-step"><span>01</span><div><strong>Find the source</strong><small>Enter a public college website URL.</small></div></div>
+        <div class="how-step"><span>02</span><div><strong>Add documents</strong><small>Scan public pages or upload a PDF/image.</small></div></div>
+        <div class="how-step"><span>03</span><div><strong>Ask NammaNotice</strong><small>Get a clear answer with document references.</small></div></div>
+      </aside>
+    </section>
+
+    <section class="workspace-grid">
+      <aside class="source-column">
+        <section class="panel source-panel">
+          <div class="section-heading"><div><span class="section-kicker">STEP 1</span><h2>Find your college</h2></div><span class="heading-icon">⌕</span></div>
+          <label class="field-label" for="collegeUrl">Official college website</label>
+          <div class="input-action-row">
+            <input id="collegeUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://college.edu" aria-describedby="scanHelp">
+            <button id="scanButton" class="button button-primary" type="button">Scan site</button>
+          </div>
+          <p id="scanHelp" class="field-help">Only publicly accessible pages on the website are scanned. Private student portals are not accessed.</p>
+          <div id="scanFeedback" class="feedback" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="panel upload-panel">
+          <div class="section-heading"><div><span class="section-kicker">STEP 2</span><h2>Add a notice</h2></div><span class="heading-icon">↥</span></div>
+          <label class="upload-drop" for="fileInput" id="uploadDrop">
+            <span class="upload-icon">↑</span>
+            <strong>Choose a file to upload</strong>
+            <span>PDF, PNG, JPG or WEBP · up to 10 MB</span>
+            <em>Browse files</em>
+          </label>
+          <input id="fileInput" class="visually-hidden" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp">
+          <div id="uploadFeedback" class="feedback" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="panel documents-panel">
+          <div class="section-heading"><div><span class="section-kicker">YOUR SOURCES</span><h2>Added documents</h2></div><span id="documentCount" class="count-chip">0</span></div>
+          <div id="documentList" class="document-list"><p class="empty-state">No documents added yet. Scan a website or upload a notice to begin.</p></div>
+        </section>
+      </aside>
+
+      <section class="panel chat-panel" aria-label="NammaNotice chat">
+        <div class="chat-header">
+          <div class="assistant-identity"><div class="assistant-avatar">N</div><div><h2>Ask NammaNotice</h2><p><span class="online-dot"></span> Your college document assistant</p></div></div>
+          <label class="language-control"><span>Answer language</span>
+            <select id="languageSelect" aria-label="Choose answer language">
+              <option>English</option><option>ಕನ್ನಡ (Kannada)</option><option>हिन्दी (Hindi)</option><option>தமிழ் (Tamil)</option><option>తెలుగు (Telugu)</option><option>മലയാളം (Malayalam)</option><option>मराठी (Marathi)</option><option>বাংলা (Bengali)</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="chatMessages" class="chat-messages" aria-live="polite" aria-relevant="additions">
+          <div class="welcome-message">
+            <div class="welcome-icon">✦</div>
+            <h3>What would you like to know?</h3>
+            <p>Start by scanning your college website or uploading a notice. Then ask about exam dates, holidays, circulars, timetables and more.</p>
+            <div class="suggestion-list">
+              <button class="suggestion" type="button" data-question="What are the latest notices in these documents?">Show latest notices <span>↗</span></button>
+              <button class="suggestion" type="button" data-question="Are there any exam dates or deadlines mentioned?">Find exam dates <span>↗</span></button>
+              <button class="suggestion" type="button" data-question="Summarise the important points in the uploaded notice.">Summarise a notice <span>↗</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="chatError" class="chat-error" role="alert"></div>
+        <div class="composer-wrap">
+          <div class="voice-toolbar" aria-label="Voice controls">
+            <button id="dictateButton" class="voice-button" type="button" title="Use browser voice typing" aria-label="Start voice typing"><span>🎙</span> Voice typing</button>
+            <span class="voice-note">Wispr Flow also works here: focus the box, dictate, review, then send.</span>
+          </div>
+          <form id="chatForm" class="composer">
+            <textarea id="messageInput" rows="1" maxlength="5000" placeholder="Ask about an exam, notice, holiday or deadline…" aria-label="Your question"></textarea>
+            <button id="sendButton" class="send-button" type="submit" aria-label="Send question"><span>Send</span><b>↑</b></button>
+          </form>
+          <div class="composer-footer"><span>Answers are based on the documents added to this chat.</span><span id="characterCount">0 / 5000</span></div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer"><span>© NammaNotice</span><span>Check important dates against the original college notice.</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
