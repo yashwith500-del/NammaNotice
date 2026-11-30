@@ -1,0 +1,17 @@
+NammaNotice package status
+
+Included in this ZIP:
+- Flask backend and session-scoped document storage
+- Public website scan with bounded page/PDF extraction
+- PDF and image upload validation
+- Gemini document-grounded chat and answer-language selection
+- Responsive desktop/mobile UI
+- Wispr Flow-compatible text entry, optional browser dictation, and text-to-speech controls
+- Gunicorn, Procfile, Render configuration, setup and verification guide
+
+Not verified here:
+- Your original OneDrive source files were not available to merge.
+- No real Gemini API key was supplied, so live AI calls were not tested.
+- Live college websites were not scanned in this package build.
+- No physical Android phone or specific desktop browser was used for visual verification.
+- Scanned-PDF OCR, authentication, persistent production storage, rate limiting and account system are not included.
