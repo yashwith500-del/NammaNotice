@@ -1,6 +1,8 @@
 
 from __future__ import annotations
 
+import random
+import time
 import os
 import re
 import secrets
@@ -188,7 +190,7 @@ def get_gemini_response(
             "The Google Gen AI package is missing. Run: pip install -r requirements.txt"
         ) from exc
 
-    model = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
 
     india_timezone = timezone(timedelta(hours=5, minutes=30))
     current_date = datetime.now(india_timezone).date().isoformat()
@@ -299,7 +301,7 @@ def api_status():
             "project": "NammaNotice",
             "gemini_connected": bool(os.getenv("GEMINI_API_KEY", "").strip()),
             "model_configured": bool(
-                os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
+                os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
             ),
             "document_count": len(list_documents()),
         }
@@ -557,3 +559,4 @@ if __name__ == "__main__":
         port=int(os.getenv("PORT", "5000")),
         debug=False,
     )
+
